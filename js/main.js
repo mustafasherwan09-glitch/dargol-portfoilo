@@ -1,6 +1,7 @@
 /**
  * DARGOL LOGISTICS — Main JavaScript
- * Handles: Navbar scroll, Side menu, Animations, Counter, Testimonials, Tracking, Particles
+ * Handles: Navbar, Side Menu, Counters, Scroll Reveal, Testimonials,
+ * Interactive Network Map (Dubai, Erbil, Baghdad + Gateways), Survey, WhatsApp Quote
  */
 
 'use strict';
@@ -11,11 +12,8 @@
 const navbar = document.getElementById('mainNavbar');
 
 function handleNavbarScroll() {
-  if (window.scrollY > 60) {
-    navbar?.classList.add('scrolled');
-  } else {
-    navbar?.classList.remove('scrolled');
-  }
+  if (!navbar) return;
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
 }
 
 window.addEventListener('scroll', handleNavbarScroll, { passive: true });
@@ -39,7 +37,6 @@ function closeSideMenu() {
   document.body.style.overflow = '';
 }
 
-// Close on Escape key
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeSideMenu();
 });
@@ -60,22 +57,22 @@ function scrollToTop() {
 }
 
 /* ═══════════════════════════════════════════════
-   TOAST NOTIFICATION
+   TOAST NOTIFICATION (CLEAN TEXT, NO ICONS)
    ═══════════════════════════════════════════════ */
 let toastEl = null;
 let toastTimer = null;
 
-function showToast(message, icon = 'fa-circle-check') {
+function showToast(message) {
   if (!toastEl) {
     toastEl = document.createElement('div');
     toastEl.className = 'toast';
     document.body.appendChild(toastEl);
   }
-  toastEl.innerHTML = `<i class="fa-solid ${icon}"></i> ${message}`;
+  toastEl.textContent = message;
   toastEl.classList.add('is-visible');
 
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3500);
+  toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3400);
 }
 
 /* ═══════════════════════════════════════════════
@@ -83,13 +80,15 @@ function showToast(message, icon = 'fa-circle-check') {
    ═══════════════════════════════════════════════ */
 function animateCounter(el) {
   const target = parseInt(el.getAttribute('data-target'), 10);
-  const duration = 2000;
+  if (Number.isNaN(target)) return;
+  const suffix = el.getAttribute('data-suffix') || (target === 98 ? '%' : '+');
+  const duration = 1400;
   const step = target / (duration / 16);
   let current = 0;
 
   const timer = setInterval(() => {
     current = Math.min(current + step, target);
-    el.textContent = Math.floor(current).toLocaleString() + (target === 98 ? '%' : target === 7 ? '+' : '+');
+    el.textContent = Math.floor(current).toLocaleString() + suffix;
     if (current >= target) clearInterval(timer);
   }, 16);
 }
@@ -98,30 +97,33 @@ function animateCounter(el) {
    SCROLL REVEAL (Intersection Observer)
    ═══════════════════════════════════════════════ */
 function initScrollReveal() {
-  // Reveal elements
-  const revealObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        revealObs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
-  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+    revealEls.forEach(el => revealObs.observe(el));
 
-  // Counter elements
-  const counterObs = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const numEl = entry.target.querySelector('[data-target]');
-        if (numEl) animateCounter(numEl);
-        counterObs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const numEl = entry.target.querySelector('[data-target]');
+          if (numEl) animateCounter(numEl);
+          counterObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.35 });
 
-  document.querySelectorAll('.stat-card').forEach(el => counterObs.observe(el));
+    document.querySelectorAll('.stat-card').forEach(el => counterObs.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
 }
 
 /* ═══════════════════════════════════════════════
@@ -134,7 +136,6 @@ const dotsContainer = document.getElementById('testDots');
 function initTestimonials() {
   if (!testimonialCards.length || !dotsContainer) return;
 
-  // On mobile, show only one at a time
   const isMobile = () => window.innerWidth < 768;
   const isTablet = () => window.innerWidth < 1024;
 
@@ -144,7 +145,6 @@ function initTestimonials() {
     return 4;
   }
 
-  // Create dots
   const totalDots = Math.ceil(testimonialCards.length / getVisible());
   dotsContainer.innerHTML = '';
   for (let i = 0; i < totalDots; i++) {
@@ -154,22 +154,16 @@ function initTestimonials() {
     dotsContainer.appendChild(dot);
   }
 
-  // On larger screens, show all cards in grid — carousel only on mobile
-  if (!isMobile() && !isTablet()) return;
-
-  // Hide all except visible set
-  function showTestimonials() {
-    const visible = getVisible();
-    testimonialCards.forEach((card, idx) => {
-      const show = idx >= currentTestimonial * visible && idx < (currentTestimonial + 1) * visible;
-      card.style.display = show ? 'flex' : 'none';
-    });
-    document.querySelectorAll('.test-dot').forEach((d, i) => {
-      d.classList.toggle('active', i === currentTestimonial);
-    });
+  if (!isMobile() && !isTablet()) {
+    testimonialCards.forEach(card => { card.style.display = 'flex'; });
+    return;
   }
 
-  showTestimonials();
+  const visible = getVisible();
+  testimonialCards.forEach((card, idx) => {
+    const show = idx >= currentTestimonial * visible && idx < (currentTestimonial + 1) * visible;
+    card.style.display = show ? 'flex' : 'none';
+  });
 }
 
 function goToTestimonial(index) {
@@ -190,80 +184,219 @@ function goToTestimonial(index) {
   });
 }
 
-function prevTestimonial() {
-  goToTestimonial(currentTestimonial - 1);
-}
-function nextTestimonial() {
-  goToTestimonial(currentTestimonial + 1);
-}
-
-// Auto-play testimonials
-let testimonialAutoplay = setInterval(() => nextTestimonial(), 5000);
-
-document.querySelector('.testimonials-track')?.addEventListener('mouseenter', () => {
-  clearInterval(testimonialAutoplay);
-});
-document.querySelector('.testimonials-track')?.addEventListener('mouseleave', () => {
-  testimonialAutoplay = setInterval(() => nextTestimonial(), 5000);
-});
+function prevTestimonial() { goToTestimonial(currentTestimonial - 1); }
+function nextTestimonial() { goToTestimonial(currentTestimonial + 1); }
 
 /* ═══════════════════════════════════════════════
-   QUICK TRACK
+   INTERACTIVE REGIONAL NETWORK MAP (LEAFLET)
+   Hubs: Dubai, Erbil, Baghdad (each clickable to Google Maps)
+   Gateways: Erbil Airport, Baghdad Airport, Arar, Zaxo (Turkey)
    ═══════════════════════════════════════════════ */
-function quickTrack() {
-  const input = document.getElementById('quickTrackId');
-  if (!input) return;
+const DARGOL_HUBS = {
+  dubai: {
+    code: 'DXB',
+    tag: 'Hub 01 · UAE Origin',
+    name: 'Dubai, UAE',
+    coords: [25.2594, 55.3577],
+    desc: 'Consolidation warehouse, air cargo dispatch, Jebel Ali sea freight, and GCC land departure.',
+    mapsUrl: 'https://maps.app.goo.gl/whkS1Bkoqwfq3Xjy7'
+  },
+  erbil: {
+    code: 'EBL',
+    tag: 'Hub 02 · Kurdistan Region',
+    name: 'Erbil, Iraq',
+    coords: [36.2599, 44.0079],
+    desc: 'Northern Iraq distribution hub, airport & Zaxo clearance coordination, and same-day last mile.',
+    mapsUrl: 'https://maps.app.goo.gl/tRUMcHjYDeW3NMdX7'
+  },
+  baghdad: {
+    code: 'BGW',
+    tag: 'Hub 03 · Central & Federal Iraq',
+    name: 'Baghdad, Iraq',
+    coords: [33.2572, 44.4460],
+    desc: 'Al-Dora / Al-Mamoon logistics hub handling Baghdad Airport clearance, Arar transit, and last mile.',
+    mapsUrl: 'https://maps.app.goo.gl/duDwcBXe2q1AGfbj8'
+  }
+};
 
-  const id = input.value.trim();
-  if (!id) {
-    showToast('Please enter a tracking ID first', 'fa-triangle-exclamation');
-    input.focus();
+const DARGOL_GATEWAYS = [
+  {
+    code: 'EBL Airport',
+    tag: 'Air Customs Clearance',
+    name: 'Erbil International Airport',
+    coords: [36.2376, 43.9632],
+    desc: 'Pre-arrival air manifest filing, KRG customs clearance, and express release to Erbil last mile.'
+  },
+  {
+    code: 'BGW Airport',
+    tag: 'Air Customs Clearance',
+    name: 'Baghdad International Airport',
+    coords: [33.2625, 44.2346],
+    desc: 'Federal air cargo brokerage, HS classification, and direct handover to Baghdad last-mile fleet.'
+  },
+  {
+    code: 'Arar Crossing',
+    tag: 'GCC ↔ Iraq Land Border',
+    name: 'Arar Cross-Border Port',
+    coords: [31.3667, 41.4480],
+    desc: 'Overland customs clearance connecting Dubai & Saudi Arabia road corridors into Baghdad and Iraq.'
+  },
+  {
+    code: 'Zaxo Crossing',
+    tag: 'Turkey ↔ Iraq Land Border',
+    name: 'Zaxo / Ibrahim Khalil Border',
+    coords: [37.1436, 42.5678],
+    desc: 'Two-way Turkey–Iraq cross-border customs brokerage feeding Erbil and nationwide distribution.'
+  }
+];
+
+let corridorMapInstance = null;
+const hubMarkers = {};
+
+function initCorridorMap() {
+  const mapEl = document.getElementById('corridorMap');
+  if (!mapEl) return;
+
+  if (typeof L === 'undefined') {
+    mapEl.innerHTML = `
+      <div style="padding:32px; display:grid; gap:12px;">
+        <strong style="color:#0a2540;">Dargol Regional Network</strong>
+        <p style="color:#425466; font-size:0.9rem;">Select any hub below to open directly in Google Maps:</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          ${Object.values(DARGOL_HUBS).map(h => `<a class="btn btn--outline btn--sm" href="${h.mapsUrl}" target="_blank" rel="noopener noreferrer">${h.name} — Open in Google Maps ↗</a>`).join('')}
+        </div>
+      </div>`;
     return;
   }
 
-  // Redirect to tracking page with query
-  window.location.href = `tracking.html?id=${encodeURIComponent(id)}`;
+  corridorMapInstance = L.map(mapEl, {
+    scrollWheelZoom: false,
+    zoomControl: true
+  });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    attribution: '&copy; OpenStreetMap &copy; CARTO',
+    subdomains: 'abcd',
+    maxZoom: 18
+  }).addTo(corridorMapInstance);
+
+  // Corridor lines linking Dubai -> Arar -> Baghdad -> Erbil -> Zaxo
+  const roadCorridor = [
+    DARGOL_HUBS.dubai.coords,
+    DARGOL_GATEWAYS[2].coords, // Arar
+    DARGOL_HUBS.baghdad.coords,
+    DARGOL_HUBS.erbil.coords,
+    DARGOL_GATEWAYS[3].coords  // Zaxo
+  ];
+  L.polyline(roadCorridor, {
+    color: '#0073e6',
+    weight: 2.2,
+    opacity: 0.72,
+    dashArray: '6, 6'
+  }).addTo(corridorMapInstance);
+
+  // Direct air corridor Dubai -> Baghdad & Dubai -> Erbil
+  L.polyline([DARGOL_HUBS.dubai.coords, DARGOL_HUBS.erbil.coords], {
+    color: '#0a2540',
+    weight: 1.5,
+    opacity: 0.35
+  }).addTo(corridorMapInstance);
+
+  // Add 3 Primary Hubs
+  Object.entries(DARGOL_HUBS).forEach(([key, hub]) => {
+    const icon = L.divIcon({
+      className: 'dargol-pin-wrap',
+      html: `<div class="dargol-pin">${hub.code} · ${hub.name.split(',')[0]}</div>`,
+      iconSize: null,
+      iconAnchor: [48, 16]
+    });
+
+    const popupHtml = `
+      <div class="map-popup">
+        <div class="map-popup__tag">${hub.tag}</div>
+        <div class="map-popup__title">${hub.name}</div>
+        <div class="map-popup__desc">${hub.desc}</div>
+        <a class="map-popup__link" href="${hub.mapsUrl}" target="_blank" rel="noopener noreferrer">Open in Google Maps ↗</a>
+      </div>`;
+
+    const marker = L.marker(hub.coords, { icon })
+      .addTo(corridorMapInstance)
+      .bindPopup(popupHtml, { maxWidth: 260 });
+
+    hubMarkers[key] = marker;
+  });
+
+  // Add 4 Customs & Cross-Border Gateways
+  DARGOL_GATEWAYS.forEach(gw => {
+    const icon = L.divIcon({
+      className: 'dargol-pin-wrap',
+      html: `<div class="dargol-pin dargol-pin--gateway">${gw.code}</div>`,
+      iconSize: null,
+      iconAnchor: [40, 12]
+    });
+
+    const popupHtml = `
+      <div class="map-popup">
+        <div class="map-popup__tag">${gw.tag}</div>
+        <div class="map-popup__title">${gw.name}</div>
+        <div class="map-popup__desc">${gw.desc}</div>
+      </div>`;
+
+    L.marker(gw.coords, { icon })
+      .addTo(corridorMapInstance)
+      .bindPopup(popupHtml, { maxWidth: 250 });
+  });
+
+  fitAllCorridorBounds();
+
+  // Bind toolbar filter buttons
+  document.querySelectorAll('[data-map-focus]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-map-focus');
+      focusHub(target);
+    });
+  });
 }
 
-// Allow Enter key in track input
-document.getElementById('quickTrackId')?.addEventListener('keydown', e => {
-  if (e.key === 'Enter') quickTrack();
-});
+function fitAllCorridorBounds() {
+  if (!corridorMapInstance) return;
+  const pts = [
+    ...Object.values(DARGOL_HUBS).map(h => h.coords),
+    ...DARGOL_GATEWAYS.map(g => g.coords)
+  ];
+  corridorMapInstance.fitBounds(L.latLngBounds(pts), { padding: [45, 45] });
+}
 
-/* ═══════════════════════════════════════════════
-   HERO PARTICLES
-   ═══════════════════════════════════════════════ */
-function createParticles() {
-  const container = document.getElementById('heroParticles');
-  if (!container) return;
+function focusHub(target) {
+  document.querySelectorAll('[data-map-focus]').forEach(b => {
+    b.classList.toggle('is-active', b.getAttribute('data-map-focus') === target);
+  });
 
-  const count = window.innerWidth < 768 ? 15 : 30;
-  for (let i = 0; i < count; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    const size = Math.random() * 6 + 2;
-    const x = Math.random() * 100;
-    const y = Math.random() * 100;
-    const duration = Math.random() * 6 + 4;
-    const delay = Math.random() * 4;
-    const opacity = Math.random() * 0.4 + 0.1;
-    const color = Math.random() > 0.6 ? 'rgba(6,182,212,' : 'rgba(255,255,255,';
+  if (!corridorMapInstance) return;
 
-    Object.assign(p.style, {
-      width: size + 'px',
-      height: size + 'px',
-      left: x + '%',
-      top: y + '%',
-      background: color + opacity + ')',
-      animationDuration: duration + 's',
-      animationDelay: delay + 's',
-    });
-    container.appendChild(p);
+  if (target === 'all') {
+    corridorMapInstance.closePopup();
+    fitAllCorridorBounds();
+    return;
+  }
+
+  const hub = DARGOL_HUBS[target];
+  const marker = hubMarkers[target];
+  if (hub && marker) {
+    const mapSection = document.getElementById('corridorMap');
+    if (mapSection) {
+      const rect = mapSection.getBoundingClientRect();
+      if (rect.top < 70 || rect.bottom > window.innerHeight) {
+        mapSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+    corridorMapInstance.flyTo(hub.coords, 12, { duration: 0.75 });
+    setTimeout(() => marker.openPopup(), 450);
   }
 }
 
 /* ═══════════════════════════════════════════════
-   ACTIVE NAV LINK
+   ACTIVE NAV LINK & SMOOTH ANCHORS
    ═══════════════════════════════════════════════ */
 function setActiveNavLinks() {
   const path = window.location.pathname.split('/').pop() || 'index.html';
@@ -277,32 +410,14 @@ function setActiveNavLinks() {
   });
 }
 
-/* ═══════════════════════════════════════════════
-   SERVICE CARDS HOVER PARALLAX (subtle)
-   ═══════════════════════════════════════════════ */
-function initCardTilt() {
-  document.querySelectorAll('.service-card').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `translateY(-4px) rotateX(${-y * 4}deg) rotateY(${x * 4}deg)`;
-    });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
-}
-
-/* ═══════════════════════════════════════════════
-   SMOOTH SECTION ANCHORS
-   ═══════════════════════════════════════════════ */
 document.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', e => {
-    const target = document.querySelector(link.getAttribute('href'));
+    const targetId = link.getAttribute('href');
+    if (targetId === '#') return;
+    const target = document.querySelector(targetId);
     if (target) {
       e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - 90;
+      const top = target.getBoundingClientRect().top + window.scrollY - 88;
       window.scrollTo({ top, behavior: 'smooth' });
     }
   });
@@ -317,12 +432,10 @@ const totalSurveySteps = 4;
 function goToStep(step) {
   if (step < 1 || step > totalSurveySteps) return;
 
-  // Hide current panel
   document.querySelectorAll('.survey-panel').forEach(p => p.classList.remove('is-active'));
   const nextPanel = document.getElementById(`surveyStep${step}`);
   if (nextPanel) nextPanel.classList.add('is-active');
 
-  // Update progress indicators
   document.querySelectorAll('.step-bubble').forEach((bubble, idx) => {
     bubble.classList.remove('active', 'done');
     if (idx + 1 < step) bubble.classList.add('done');
@@ -336,12 +449,8 @@ function goToStep(step) {
   surveyStep = step;
 }
 
-function nextStep() {
-  if (surveyStep < totalSurveySteps) goToStep(surveyStep + 1);
-}
-function prevStep() {
-  if (surveyStep > 1) goToStep(surveyStep - 1);
-}
+function nextStep() { if (surveyStep < totalSurveySteps) goToStep(surveyStep + 1); }
+function prevStep() { if (surveyStep > 1) goToStep(surveyStep - 1); }
 
 function submitSurvey() {
   const successEl = document.getElementById('surveySuccess');
@@ -350,49 +459,9 @@ function submitSurvey() {
     containerEl.innerHTML = '';
     containerEl.appendChild(successEl);
     successEl.style.display = 'block';
-    successEl.classList.add('animate-fadeInUp');
   }
 }
 
-/* ═══════════════════════════════════════════════
-   TRACKING PORTAL
-   ═══════════════════════════════════════════════ */
-function trackShipment() {
-  const input = document.getElementById('trackingInput');
-  const result = document.getElementById('trackingResult');
-  if (!input || !result) return;
-
-  const id = input.value.trim();
-  if (!id) {
-    showToast('Please enter a tracking number', 'fa-triangle-exclamation');
-    return;
-  }
-
-  // Simulate tracking result
-  result.classList.add('is-visible');
-  result.querySelector('.tracking-result__id').textContent = 'DGL-' + id.toUpperCase().replace(/[^A-Z0-9]/g, '');
-
-  showToast('Shipment found! Showing live status below.', 'fa-satellite-dish');
-
-  // Scroll to result
-  setTimeout(() => {
-    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 200);
-}
-
-/* ═══════════════════════════════════════════════
-   CONTACT FORM SUBMISSION
-   ═══════════════════════════════════════════════ */
-function submitContactForm(e) {
-  e?.preventDefault();
-  showToast('Message sent successfully! We will contact you within 24 hours. ✅');
-  e?.target?.reset();
-  return false;
-}
-
-/* ═══════════════════════════════════════════════
-   RATING BUTTONS (Survey)
-   ═══════════════════════════════════════════════ */
 function selectRating(btn) {
   const group = btn.closest('.rating-group');
   if (!group) return;
@@ -401,72 +470,7 @@ function selectRating(btn) {
 }
 
 /* ═══════════════════════════════════════════════
-   URL PARAMS — Auto-track on tracking page
-   ═══════════════════════════════════════════════ */
-function checkUrlTrackingParam() {
-  const params = new URLSearchParams(window.location.search);
-  const id = params.get('id');
-  if (id) {
-    const input = document.getElementById('trackingInput');
-    if (input) {
-      input.value = id;
-      setTimeout(trackShipment, 500);
-    }
-  }
-}
-
-/* ═══════════════════════════════════════════════
-   INITIALIZE ALL
-   ═══════════════════════════════════════════════ */
-document.addEventListener('DOMContentLoaded', () => {
-  createParticles();
-  initScrollReveal();
-  initTestimonials();
-  setActiveNavLinks();
-  initCardTilt();
-  checkUrlTrackingParam();
-
-  // Add reveal classes to elements
-  const revealTargets = [
-    '.service-card',
-    '.why-feature',
-    '.offer-card',
-    '.testimonial-card',
-    '.stat-card',
-    '.blog-card',
-    '.team-card',
-    '.timeline-item',
-  ];
-  revealTargets.forEach(selector => {
-    document.querySelectorAll(selector).forEach((el, i) => {
-      if (!el.classList.contains('reveal')) {
-        el.classList.add('reveal', `reveal--delay-${Math.min(i % 5 + 1, 5)}`);
-      }
-    });
-  });
-
-  // Re-run observer for newly added reveal classes
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-visible');
-        obs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-});
-
-// Handle window resize for testimonials
-window.addEventListener('resize', () => {
-  initTestimonials();
-}, { passive: true });
-
-/* ═══════════════════════════════════════════════
    CONTACT FORM → WHATSAPP
-   Builds a pre-filled WhatsApp message from the
-   contact form and opens it in a new tab.
    ═══════════════════════════════════════════════ */
 function sendToWhatsApp(event) {
   event.preventDefault();
@@ -478,42 +482,53 @@ function sendToWhatsApp(event) {
   const message = (document.getElementById('contactMsg')?.value     || '').trim();
 
   if (!name || !message) {
-    showToast('Please fill in your name and message before sending.', 'error');
+    showToast('Please fill in your name and message before sending.');
     return;
   }
 
-  // Map service value to readable label
   const serviceLabels = {
-    air:       'Air Freight – Dubai to Erbil',
-    land:      'Land Freight – $1.25/kg Route',
+    air:       'Air Freight — Dubai to Erbil / Baghdad',
+    land:      'Land Freight — $1.25/kg Route',
     sea:       'Sea Freight / Container Shipping',
+    clearance: 'Customs Clearance (EBL / BGW / Arar / Zaxo)',
+    lastmile:  'Last-Mile Delivery across Iraq',
     shein:     'Shein Package Delivery',
     autoparts: 'Auto Parts Transport',
     general:   'General Inquiry',
   };
   const serviceLabel = serviceLabels[service] || service || 'Not specified';
 
-  // Build the WhatsApp template message
   const lines = [
-    '🚚 *New Message — Dargol Logistics Website*',
+    '*New Quote Request — Dargol Logistics*',
     '',
-    `👤 *Name:* ${name}`,
-    email   ? `📧 *Email:* ${email}`        : null,
-    phone   ? `📞 *Phone:* ${phone}`         : null,
-    service ? `📦 *Service:* ${serviceLabel}` : null,
+    `Name: ${name}`,
+    email   ? `Email: ${email}`        : null,
+    phone   ? `Phone: ${phone}`        : null,
+    service ? `Service: ${serviceLabel}` : null,
     '',
-    `📝 *Message:*`,
+    'Message:',
     message,
     '',
-    '─────────────────────',
-    '_Sent via dargollogistics.com_',
+    'Sent via dargollogistics.com',
   ].filter(l => l !== null).join('\n');
 
   const encoded = encodeURIComponent(lines);
   const waURL   = `https://api.whatsapp.com/send/?phone=9647513077900&text=${encoded}&type=phone_number&app_absent=0`;
 
   window.open(waURL, '_blank', 'noopener,noreferrer');
-
-  // Show success toast
-  showToast('Opening WhatsApp… we\'ll reply in minutes! 🎉', 'success');
+  showToast('Opening WhatsApp with your quote details.');
 }
+
+/* ═══════════════════════════════════════════════
+   INITIALIZE ALL
+   ═══════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  initScrollReveal();
+  initTestimonials();
+  setActiveNavLinks();
+  initCorridorMap();
+});
+
+window.addEventListener('resize', () => {
+  initTestimonials();
+}, { passive: true });
