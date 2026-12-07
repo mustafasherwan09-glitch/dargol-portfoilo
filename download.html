@@ -33,14 +33,6 @@
       <a class="side-nav-link" data-i18n="nav_survey" href="survey.html">App Survey</a>
       <a class="side-nav-link" data-i18n="nav_privacy" href="privacy.html">Privacy Policy</a>
     </nav>
-    <div class="lang-switcher" id="sideLangSwitcher">
-      <p class="lang-switcher__label" data-i18n="change_language">Language</p>
-      <div class="lang-switcher__buttons">
-        <button class="lang-btn active" data-lang="en" onclick="switchLang('en')">English</button>
-        <button class="lang-btn" data-lang="ku" onclick="switchLang('ku')">کوردی</button>
-        <button class="lang-btn" data-lang="ar" onclick="switchLang('ar')">العربية</button>
-      </div>
-    </div>
     <div class="side-menu__contacts">
       <a class="wa-link" href="https://wa.me/971504157900" target="_blank" rel="noopener"><span>WhatsApp Dubai</span><span>+971 50 415 7900</span></a>
       <a class="wa-link" href="https://wa.me/9647513077900" target="_blank" rel="noopener"><span>WhatsApp Iraq</span><span>+964 751 307 7900</span></a>
@@ -62,17 +54,6 @@
       </nav>
       <div class="navbar__actions">
         <a class="btn btn--primary btn--sm" data-i18n="nav_get_app" href="download.html">Get the App</a>
-        <div class="lang-dropdown" id="langDropdown">
-          <button class="lang-dropdown__toggle" id="langDropdownToggle" onclick="toggleLangDropdown()" aria-label="Change language">
-            <span id="langDropdownLabel">English</span>
-            <span class="lang-dropdown__caret">▾</span>
-          </button>
-          <div class="lang-dropdown__menu" id="langDropdownMenu">
-            <button class="lang-dropdown__item active" data-lang="en" onclick="switchLang('en');closeLangDropdown()">English</button>
-            <button class="lang-dropdown__item" data-lang="ku" onclick="switchLang('ku');closeLangDropdown()">کوردی</button>
-            <button class="lang-dropdown__item" data-lang="ar" onclick="switchLang('ar');closeLangDropdown()">العربية</button>
-          </div>
-        </div>
         <button aria-label="Open menu" class="hamburger" onclick="openSideMenu()"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -81,7 +62,6 @@
   <section class="app-hero">
     <div class="container app-hero__inner">
       <div>
-        <div class="hero__eyebrow"><span class="status-dot"></span><span data-i18n="dl_hero_badge">Now Available on iOS &amp; Android</span></div>
         <h1 class="app-hero__title" data-i18n="dl_hero_title">Track Your Shipment <span>Live — In Your Pocket</span></h1>
         <p class="app-hero__subtitle" data-i18n="dl_hero_subtitle">Download the Dargol Logistics app to track shipments in real time, receive customs and border alerts, and manage freight across Dubai, Erbil, and Baghdad.</p>
         <div class="store-buttons">
@@ -227,7 +207,6 @@
   </footer>
 
   <button aria-label="Back to top" class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
-  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

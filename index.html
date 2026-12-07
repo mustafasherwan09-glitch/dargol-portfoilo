@@ -37,14 +37,6 @@
       <a class="side-nav-link" data-i18n="nav_blog" href="blog.html">Blog</a>
       <a class="side-nav-link" data-i18n="nav_contact" href="contact.html">Contact</a>
     </nav>
-    <div class="lang-switcher" id="sideLangSwitcher">
-      <p class="lang-switcher__label" data-i18n="change_language">Language</p>
-      <div class="lang-switcher__buttons">
-        <button class="lang-btn active" data-lang="en" onclick="switchLang('en')">English</button>
-        <button class="lang-btn" data-lang="ku" onclick="switchLang('ku')">کوردی</button>
-        <button class="lang-btn" data-lang="ar" onclick="switchLang('ar')">العربية</button>
-      </div>
-    </div>
     <div class="side-menu__contacts">
       <a class="wa-link" href="https://wa.me/971504157900" target="_blank" rel="noopener"><span>WhatsApp Dubai</span><span>+971 50 415 7900</span></a>
       <a class="wa-link" href="https://wa.me/9647513077900" target="_blank" rel="noopener"><span>WhatsApp Iraq</span><span>+964 751 307 7900</span></a>
@@ -66,17 +58,6 @@
       </nav>
       <div class="navbar__actions">
         <a class="btn btn--primary btn--sm" data-i18n="nav_get_app" href="download.html">Get the App</a>
-        <div class="lang-dropdown" id="langDropdown">
-          <button class="lang-dropdown__toggle" id="langDropdownToggle" onclick="toggleLangDropdown()" aria-label="Change language">
-            <span id="langDropdownLabel">English</span>
-            <span class="lang-dropdown__caret">▾</span>
-          </button>
-          <div class="lang-dropdown__menu" id="langDropdownMenu">
-            <button class="lang-dropdown__item active" data-lang="en" onclick="switchLang('en');closeLangDropdown()">English</button>
-            <button class="lang-dropdown__item" data-lang="ku" onclick="switchLang('ku');closeLangDropdown()">کوردی</button>
-            <button class="lang-dropdown__item" data-lang="ar" onclick="switchLang('ar');closeLangDropdown()">العربية</button>
-          </div>
-        </div>
         <button aria-label="Open menu" class="hamburger" onclick="openSideMenu()"><span></span><span></span><span></span></button>
       </div>
     </div>
@@ -88,10 +69,6 @@
     <div class="hero__rails"></div>
     <div class="container hero__grid">
       <div>
-        <div class="hero__eyebrow">
-          <span class="status-dot"></span>
-          <span data-i18n="hero_badge">Dubai · Erbil · Baghdad — UAE, Iraq &amp; Turkey Logistics</span>
-        </div>
         <h1 class="hero__title">
           <span data-i18n="hero_title1">Freight, customs &amp;</span>
           <span class="hero__accent" data-i18n="hero_title2">last-mile delivery across Iraq</span>
@@ -109,7 +86,6 @@
       <div class="hero-ledger">
         <div class="hero-ledger__head">
           <span class="hero-ledger__title" data-i18n="ledger_head">Corridor Specifications</span>
-          <span class="hero-ledger__status"><span class="status-dot"></span> <span data-i18n="ledger_status">Active 24/7</span></span>
         </div>
         <div class="hero-ledger__rows">
           <div class="ledger-row">
@@ -524,7 +500,6 @@
   <button aria-label="Back to top" class="back-to-top" id="backToTop" onclick="scrollToTop()">↑</button>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
