@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html dir="ltr" lang="en">
 <head>
   <meta charset="utf-8" />
@@ -52,11 +52,10 @@
         <span class="navbar__name">DARGOL <span>LOGISTICS</span></span>
       </a>
       <nav aria-label="Main navigation" class="navbar__links">
-        <a class="nav-link" data-i18n="nav_home" href="index.html">Home</a>
-        <a class="nav-link" data-i18n="nav_services" href="services.html">Services</a>
         <a class="nav-link" data-i18n="nav_locations" href="#locations">Locations</a>
+        <a class="nav-link" data-i18n="nav_clearance" href="services.html#clearance">Customs &amp; Last Mile</a>
+        <a class="nav-link" data-i18n="nav_services" href="services.html">Services</a>
         <a class="nav-link" data-i18n="nav_about" href="about.html">About</a>
-        <a class="nav-link" data-i18n="nav_blog" href="blog.html">Blog</a>
         <a class="nav-link active" data-i18n="nav_contact" href="contact.html">Contact</a>
       </nav>
       <div class="navbar__actions">
@@ -184,14 +183,15 @@
 
       <div class="map-toolbar">
         <div class="map-filters">
-          <button class="map-filter-btn is-active" data-map-focus="all" data-i18n="map_filter_all" type="button">All Network</button>
+          <button class="map-filter-btn is-active" data-map-focus="all" data-i18n="map_filter_all" type="button">All Hubs</button>
           <button class="map-filter-btn" data-map-focus="dubai" type="button">Dubai, UAE</button>
           <button class="map-filter-btn" data-map-focus="erbil" type="button">Erbil, Iraq</button>
           <button class="map-filter-btn" data-map-focus="baghdad" type="button">Baghdad, Iraq</button>
+          <button class="map-filter-btn" data-map-focus="gateways" data-i18n="map_filter_gateways" type="button">Customs Gateways</button>
         </div>
         <div class="map-legend">
-          <span class="legend-item"><span class="legend-dot legend-dot--hub"></span> Office &amp; Warehouse Hubs</span>
-          <span class="legend-item"><span class="legend-dot legend-dot--gateway"></span> Airport &amp; Border Gateways</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--hub"></span> Hubs (Click for Google Maps)</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--gateway"></span> Border &amp; Airport Gateways</span>
         </div>
       </div>
 

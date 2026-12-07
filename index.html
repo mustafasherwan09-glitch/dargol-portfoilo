@@ -1,12 +1,12 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html dir="ltr" lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dargol Logistics — Dubai, Erbil &amp; Baghdad Freight, Customs &amp; Last-Mile</title>
-  <meta name="description" content="Dargol Logistics provides air, sea, and land freight connecting Dubai with Erbil and Baghdad — including customs clearance at Erbil Airport, Baghdad Airport, Arar, and Turkey–Zaxo crossings, plus door-to-door last-mile delivery." />
+  <meta name="description" content="Dargol Logistics provides air, land, and sea freight connecting Dubai with Erbil and Baghdad — including customs clearance at Erbil Airport, Baghdad Airport, Arar, and Turkey–Zaxo crossings, plus door-to-door last-mile delivery." />
   <meta property="og:title" content="Dargol Logistics — Dubai, Erbil &amp; Baghdad Freight Infrastructure" />
-  <meta property="og:description" content="Air, sea, and land freight from $1.25/kg, licensed customs clearance at EBL, BGW, Arar &amp; Zaxo, and last-mile delivery across Iraq." />
+  <meta property="og:description" content="Air, land, and sea freight from $1.25/kg, licensed customs clearance at EBL, BGW, Arar &amp; Zaxo, and last-mile delivery across Iraq." />
   <meta property="og:image" content="images/dargollogistics.PNG" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" href="images/dargollogistics.PNG" />
@@ -26,14 +26,13 @@
     </div>
     <nav class="side-menu__nav">
       <a class="side-nav-link active" data-i18n="nav_home" href="index.html">Home</a>
+      <a class="side-nav-link" data-i18n="nav_locations" href="#locations" onclick="closeSideMenu()">Locations</a>
+      <a class="side-nav-link" data-i18n="nav_clearance" href="#clearance" onclick="closeSideMenu()">Customs &amp; Last Mile</a>
       <a class="side-nav-link" data-i18n="nav_services" href="services.html">Services</a>
-      <a class="side-nav-link" data-i18n="nav_locations" href="#locations">Locations</a>
-      <a class="side-nav-link" data-i18n="nav_about" href="about.html">About Us</a>
+      <a class="side-nav-link" data-i18n="nav_about" href="about.html">About</a>
       <a class="side-nav-link" data-i18n="nav_download" href="download.html">Download App</a>
       <a class="side-nav-link" data-i18n="nav_blog" href="blog.html">Blog</a>
       <a class="side-nav-link" data-i18n="nav_contact" href="contact.html">Contact</a>
-      <a class="side-nav-link" data-i18n="nav_survey" href="survey.html">App Survey</a>
-      <a class="side-nav-link" data-i18n="nav_privacy" href="privacy.html">Privacy Policy</a>
     </nav>
     <div class="lang-switcher" id="sideLangSwitcher">
       <p class="lang-switcher__label" data-i18n="change_language">Language</p>
@@ -56,11 +55,10 @@
         <span class="navbar__name">DARGOL <span>LOGISTICS</span></span>
       </a>
       <nav aria-label="Main navigation" class="navbar__links">
-        <a class="nav-link active" data-i18n="nav_home" href="index.html">Home</a>
-        <a class="nav-link" data-i18n="nav_services" href="services.html">Services</a>
         <a class="nav-link" data-i18n="nav_locations" href="#locations">Locations</a>
+        <a class="nav-link" data-i18n="nav_clearance" href="#clearance">Customs &amp; Last Mile</a>
+        <a class="nav-link" data-i18n="nav_services" href="services.html">Services</a>
         <a class="nav-link" data-i18n="nav_about" href="about.html">About</a>
-        <a class="nav-link" data-i18n="nav_blog" href="blog.html">Blog</a>
         <a class="nav-link" data-i18n="nav_contact" href="contact.html">Contact</a>
       </nav>
       <div class="navbar__actions">
@@ -81,96 +79,96 @@
     </div>
   </header>
 
-  <!-- ═══════════════ HERO (STRIPE LIGHT EDITORIAL) ═══════════════ -->
+  <!-- ═══════════════ STRIPE-INSPIRED LIGHT HERO ═══════════════ -->
   <section class="hero" id="hero">
     <div class="hero__wash"></div>
+    <div class="hero__rails"></div>
     <div class="container hero__grid">
       <div>
         <div class="hero__eyebrow">
           <span class="status-dot"></span>
-          <span data-i18n="hero_badge">Dubai · Erbil · Baghdad — Regional Freight Infrastructure</span>
+          <span data-i18n="hero_badge">Dubai · Erbil · Baghdad — UAE, Iraq &amp; Turkey Logistics</span>
         </div>
         <h1 class="hero__title">
           <span data-i18n="hero_title1">Freight, customs &amp;</span>
           <span class="hero__accent" data-i18n="hero_title2">last-mile delivery across Iraq</span>
         </h1>
         <p class="hero__subtitle" data-i18n="hero_subtitle">
-          Air, sea, and land freight connecting Dubai with Erbil and Baghdad — backed by licensed customs clearance at Erbil Airport, Baghdad Airport, Arar, and Turkey–Zaxo crossings. Land freight from $1.25/kg.
+          Air, land, and sea freight connecting Dubai with Erbil and Baghdad — backed by licensed customs clearance at Erbil Airport, Baghdad Airport, Arar, and Turkey–Zaxo crossings. Road freight from $1.25/kg.
         </p>
         <div class="hero__ctas">
           <a class="btn btn--primary btn--lg" data-i18n="hero_cta1" href="contact.html">Get a Quote →</a>
           <a class="btn btn--outline btn--lg" data-i18n="hero_cta2" href="#locations">Explore Locations &amp; Map</a>
         </div>
-        <div class="hero__corridor-links">
-          <a class="corridor-pill" href="https://maps.app.goo.gl/whkS1Bkoqwfq3Xjy7" target="_blank" rel="noopener noreferrer">Dubai, UAE ↗</a>
-          <a class="corridor-pill" href="https://maps.app.goo.gl/tRUMcHjYDeW3NMdX7" target="_blank" rel="noopener noreferrer">Erbil, Iraq ↗</a>
-          <a class="corridor-pill" href="https://maps.app.goo.gl/duDwcBXe2q1AGfbj8" target="_blank" rel="noopener noreferrer">Baghdad, Iraq ↗</a>
-        </div>
       </div>
 
-      <div class="hero-panel">
-        <div class="hero-panel__header">
-          <span class="hero-panel__title">Active Hubs &amp; Gateways</span>
-          <span class="hero-panel__meta">Operational 24/7</span>
+      <!-- Stripe-style Corridor Specification Panel -->
+      <div class="hero-ledger">
+        <div class="hero-ledger__head">
+          <span class="hero-ledger__title" data-i18n="ledger_head">Corridor Specifications</span>
+          <span class="hero-ledger__status"><span class="status-dot"></span> <span data-i18n="ledger_status">Active 24/7</span></span>
         </div>
-        <div class="hero-panel__body">
-          <div class="corridor-list">
-            <a class="corridor-row" href="https://maps.app.goo.gl/whkS1Bkoqwfq3Xjy7" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="corridor-row__name">Dubai, UAE</div>
-                <div class="corridor-row__sub">Origin Warehouse · DXB &amp; Jebel Ali</div>
-              </div>
-              <span class="corridor-row__action">Google Maps ↗</span>
-            </a>
-            <a class="corridor-row" href="https://maps.app.goo.gl/tRUMcHjYDeW3NMdX7" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="corridor-row__name">Erbil, Iraq</div>
-                <div class="corridor-row__sub">Kurdistan Hub · EBL Airport &amp; Zaxo</div>
-              </div>
-              <span class="corridor-row__action">Google Maps ↗</span>
-            </a>
-            <a class="corridor-row" href="https://maps.app.goo.gl/duDwcBXe2q1AGfbj8" target="_blank" rel="noopener noreferrer">
-              <div>
-                <div class="corridor-row__name">Baghdad, Iraq</div>
-                <div class="corridor-row__sub">Federal Hub · BGW Airport &amp; Arar</div>
-              </div>
-              <span class="corridor-row__action">Google Maps ↗</span>
-            </a>
+        <div class="hero-ledger__rows">
+          <div class="ledger-row">
+            <div>
+              <div class="ledger-row__label" data-i18n="ledger_r1_t">Express Air Freight</div>
+              <div class="ledger-row__sub" data-i18n="ledger_r1_s">Dubai (DXB) → Erbil (EBL) &amp; Baghdad (BGW)</div>
+            </div>
+            <span class="ledger-row__val" dir="ltr">24–48 hrs</span>
           </div>
-          <div class="hero-panel__metrics">
-            <div class="metric-box">
-              <div class="metric-box__val">$1.25/kg</div>
-              <div class="metric-box__lbl">Land Freight Starting Rate</div>
+          <div class="ledger-row">
+            <div>
+              <div class="ledger-row__label" data-i18n="ledger_r2_t">Overland Road Freight</div>
+              <div class="ledger-row__sub" data-i18n="ledger_r2_s">UAE → Arar / Zaxo → Baghdad &amp; Erbil</div>
             </div>
-            <div class="metric-box">
-              <div class="metric-box__val">24–48h</div>
-              <div class="metric-box__lbl">Express Air Transit</div>
+            <span class="ledger-row__val" dir="ltr">$1.25 / kg</span>
+          </div>
+          <div class="ledger-row">
+            <div>
+              <div class="ledger-row__label" data-i18n="ledger_r3_t">Licensed Customs Clearance</div>
+              <div class="ledger-row__sub" data-i18n="ledger_r3_s">Erbil Airport · Baghdad Airport · Arar · Zaxo</div>
             </div>
+            <span class="ledger-row__val" data-i18n="ledger_r3_v">4 Gateways</span>
+          </div>
+          <div class="ledger-row">
+            <div>
+              <div class="ledger-row__label" data-i18n="ledger_r4_t">Last-Mile Distribution</div>
+              <div class="ledger-row__sub" data-i18n="ledger_r4_s">Erbil, Baghdad &amp; nationwide governorates</div>
+            </div>
+            <span class="ledger-row__val" data-i18n="ledger_r4_v">Door-to-Door</span>
+          </div>
+        </div>
+        <div class="hero-ledger__foot">
+          <span data-i18n="ledger_maps_lbl">Google Maps:</span>
+          <div class="hero-ledger__links">
+            <a href="https://maps.app.goo.gl/whkS1Bkoqwfq3Xjy7" target="_blank" rel="noopener noreferrer" data-i18n="ledger_dubai">Dubai ↗</a>
+            <a href="https://maps.app.goo.gl/tRUMcHjYDeW3NMdX7" target="_blank" rel="noopener noreferrer" data-i18n="ledger_erbil">Erbil ↗</a>
+            <a href="https://maps.app.goo.gl/duDwcBXe2q1AGfbj8" target="_blank" rel="noopener noreferrer" data-i18n="ledger_baghdad">Baghdad ↗</a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════ STATS STRIP ═══════════════ -->
+  <!-- ═══════════════ HAIRLINE METRICS STRIP ═══════════════ -->
   <section class="stats-section">
     <div class="container">
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-card__num" data-target="15000" data-suffix="+">15,000+</div>
+          <div class="stat-card__num" dir="ltr" data-target="15000" data-suffix="+">15,000+</div>
           <div class="stat-card__label" data-i18n="stat1">Shipments Delivered</div>
         </div>
         <div class="stat-card">
-          <div class="stat-card__num" data-target="3200" data-suffix="+">3,200+</div>
-          <div class="stat-card__label" data-i18n="stat2">Happy Clients</div>
+          <div class="stat-card__num" data-target="3" data-suffix="">3</div>
+          <div class="stat-card__label" data-i18n="stat2">Regional Hubs (DXB · EBL · BGW)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card__num" data-target="4" data-suffix="">4</div>
+          <div class="stat-card__label" data-i18n="stat4">Active Customs Gateways</div>
         </div>
         <div class="stat-card">
           <div class="stat-card__num" data-target="98" data-suffix="%">98%</div>
-          <div class="stat-card__label" data-i18n="stat3">On-Time Delivery %</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-card__num" data-target="3" data-suffix="">3</div>
-          <div class="stat-card__label" data-i18n="stat_offices">Regional Hubs</div>
+          <div class="stat-card__label" data-i18n="stat3">On-Time Delivery</div>
         </div>
       </div>
     </div>
@@ -181,119 +179,64 @@
     <div class="container">
       <div class="section-header">
         <div class="eyebrow" data-i18n="map_tag">Our Locations</div>
-        <h2 class="section-title" data-i18n="map_title">Three regional hubs, visible on one live map</h2>
-        <p class="section-subtitle" data-i18n="map_subtitle">Click any hub on the map or below to open exact directions directly in Google Maps.</p>
+        <h2 class="section-title" data-i18n="map_title">Three regional hubs, one connected map</h2>
+        <p class="section-subtitle" data-i18n="map_subtitle">Inspect our hubs in Dubai, Erbil, and Baghdad on the live map below. Click any location pin or card to open exact directions in Google Maps.</p>
       </div>
 
       <div class="map-toolbar">
         <div class="map-filters">
-          <button class="map-filter-btn is-active" data-map-focus="all" data-i18n="map_filter_all" type="button">All Network</button>
+          <button class="map-filter-btn is-active" data-map-focus="all" data-i18n="map_filter_all" type="button">All Hubs</button>
           <button class="map-filter-btn" data-map-focus="dubai" type="button">Dubai, UAE</button>
           <button class="map-filter-btn" data-map-focus="erbil" type="button">Erbil, Iraq</button>
           <button class="map-filter-btn" data-map-focus="baghdad" type="button">Baghdad, Iraq</button>
+          <button class="map-filter-btn" data-map-focus="gateways" data-i18n="map_filter_gateways" type="button">Customs Gateways</button>
         </div>
         <div class="map-legend">
-          <span class="legend-item"><span class="legend-dot legend-dot--hub"></span> Office &amp; Warehouse Hubs</span>
-          <span class="legend-item"><span class="legend-dot legend-dot--gateway"></span> Airport &amp; Border Gateways</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--hub"></span> Hubs (Click for Google Maps)</span>
+          <span class="legend-item"><span class="legend-dot legend-dot--gateway"></span> Border &amp; Airport Gateways</span>
         </div>
       </div>
 
       <div class="map-shell">
-        <div id="corridorMap" class="corridor-map" aria-label="Interactive regional map of Dargol Logistics locations in Dubai, Erbil, and Baghdad"></div>
+        <div id="corridorMap" class="corridor-map" aria-label="Interactive regional map showing Dargol Logistics locations in Dubai, Erbil, and Baghdad"></div>
       </div>
 
       <div class="hubs-grid">
-        <article class="hub-card reveal">
+        <article class="hub-card">
           <div>
-            <div class="hub-card__eyebrow" data-i18n="hub_dubai_tag">Hub 01 · UAE</div>
+            <div class="hub-card__eyebrow" data-i18n="hub_dubai_tag">Hub 01 · UAE Origin</div>
             <h3 class="hub-card__title" data-i18n="hub_dubai_title">Dubai, UAE</h3>
-            <p class="hub-card__address" data-i18n="hub_dubai_desc">Consolidation warehouse, air freight dispatch, Jebel Ali sea freight, and GCC overland departures.</p>
+            <p class="hub-card__address" data-i18n="hub_dubai_desc">Origin consolidation warehouse, DXB air cargo dispatch, Jebel Ali container loading, and GCC overland departures.</p>
           </div>
           <div class="hub-card__actions">
             <a class="hub-card__map-link" href="https://maps.app.goo.gl/whkS1Bkoqwfq3Xjy7" target="_blank" rel="noopener noreferrer" data-i18n="map_open_gmaps">Open in Google Maps ↗</a>
-            <button class="hub-card__focus" type="button" onclick="focusHub('dubai')" data-i18n="map_focus">Focus on map</button>
+            <button class="hub-card__focus" type="button" onclick="focusHub('dubai')" data-i18n="map_focus">Locate on map</button>
           </div>
         </article>
 
-        <article class="hub-card reveal">
+        <article class="hub-card">
           <div>
             <div class="hub-card__eyebrow" data-i18n="hub_erbil_tag">Hub 02 · Kurdistan Region</div>
             <h3 class="hub-card__title" data-i18n="hub_erbil_title">Erbil, Iraq</h3>
-            <p class="hub-card__address" data-i18n="hub_erbil_desc">Erbil Airport &amp; Zaxo border customs coordination, regional storage, and same-day last-mile dispatch.</p>
+            <p class="hub-card__address" data-i18n="hub_erbil_desc">Northern Iraq hub coordinating Erbil Airport &amp; Zaxo cross-border clearance, warehousing, and same-day last-mile delivery.</p>
           </div>
           <div class="hub-card__actions">
             <a class="hub-card__map-link" href="https://maps.app.goo.gl/tRUMcHjYDeW3NMdX7" target="_blank" rel="noopener noreferrer" data-i18n="map_open_gmaps">Open in Google Maps ↗</a>
-            <button class="hub-card__focus" type="button" onclick="focusHub('erbil')" data-i18n="map_focus">Focus on map</button>
+            <button class="hub-card__focus" type="button" onclick="focusHub('erbil')" data-i18n="map_focus">Locate on map</button>
           </div>
         </article>
 
-        <article class="hub-card reveal">
+        <article class="hub-card">
           <div>
             <div class="hub-card__eyebrow" data-i18n="hub_baghdad_tag">Hub 03 · Central &amp; Federal Iraq</div>
             <h3 class="hub-card__title" data-i18n="hub_baghdad_title">Baghdad, Iraq</h3>
-            <p class="hub-card__address" data-i18n="hub_baghdad_desc">Baghdad Airport &amp; Arar crossing clearance support, commercial distribution, and door-to-door last mile.</p>
+            <p class="hub-card__address" data-i18n="hub_baghdad_desc">Federal Iraq hub managing Baghdad Airport &amp; Arar crossing clearance, commercial distribution, and door-to-door last mile.</p>
           </div>
           <div class="hub-card__actions">
             <a class="hub-card__map-link" href="https://maps.app.goo.gl/duDwcBXe2q1AGfbj8" target="_blank" rel="noopener noreferrer" data-i18n="map_open_gmaps">Open in Google Maps ↗</a>
-            <button class="hub-card__focus" type="button" onclick="focusHub('baghdad')" data-i18n="map_focus">Focus on map</button>
+            <button class="hub-card__focus" type="button" onclick="focusHub('baghdad')" data-i18n="map_focus">Locate on map</button>
           </div>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════ CORE FREIGHT SERVICES ═══════════════ -->
-  <section class="services-section section" id="services">
-    <div class="container">
-      <div class="section-header">
-        <div class="eyebrow" data-i18n="services_tag">What We Offer</div>
-        <h2 class="section-title" data-i18n="services_title">Our Core Services</h2>
-        <p class="section-subtitle" data-i18n="services_subtitle">End-to-end logistics solutions tailored for the Dubai–Erbil–Baghdad corridor and regional border gateways.</p>
-      </div>
-
-      <div class="services-grid">
-        <a class="service-card reveal" href="services.html#air">
-          <div class="service-card__num">01 · AIR</div>
-          <h3 data-i18n="svc_air">Air Freight</h3>
-          <p data-i18n="svc_air_desc">Lightning-fast airfreight from Dubai International to Erbil and Baghdad. Priority handling, temperature control, and express customs clearance.</p>
-          <span class="service-card__link">Explore Air Freight →</span>
-        </a>
-
-        <a class="service-card service-card--featured reveal" href="services.html#land">
-          <div class="service-card__badge" data-i18n="svc_featured">Most Popular</div>
-          <div class="service-card__num">02 · LAND</div>
-          <h3 data-i18n="svc_land">Land Freight</h3>
-          <p data-i18n="svc_land_desc">Direct road transport from Dubai to Baghdad and Erbil starting at $1.25/kg, with full border clearance at Arar and Zaxo.</p>
-          <span class="service-card__link">Explore Land Freight →</span>
-        </a>
-
-        <a class="service-card reveal" href="services.html#sea">
-          <div class="service-card__num">03 · SEA</div>
-          <h3 data-i18n="svc_sea">Sea Freight</h3>
-          <p data-i18n="svc_sea_desc">Full container (FCL) and less-than-container (LCL) shipping via Jebel Ali Port for commercial bulk and heavy cargo.</p>
-          <span class="service-card__link">Explore Sea Freight →</span>
-        </a>
-
-        <a class="service-card reveal" href="services.html#clearance">
-          <div class="service-card__num">04 · CUSTOMS</div>
-          <h3>Customs &amp; Border Clearance</h3>
-          <p>Licensed clearance at Erbil Airport, Baghdad Airport, Arar cross-border, and Turkey–Zaxo (Ibrahim Khalil) crossings.</p>
-          <span class="service-card__link">Explore Gateways →</span>
-        </a>
-
-        <a class="service-card reveal" href="services.html#shein">
-          <div class="service-card__num">05 · E-COMMERCE</div>
-          <h3 data-i18n="svc_shein">Shein Deliveries</h3>
-          <p data-i18n="svc_shein_desc">Order consolidation in Dubai with customs handling and door-to-door last-mile delivery across Erbil and Baghdad.</p>
-          <span class="service-card__link">Explore Shein Shipping →</span>
-        </a>
-
-        <a class="service-card reveal" href="services.html#autoparts">
-          <div class="service-card__num">06 · AUTOMOTIVE</div>
-          <h3 data-i18n="svc_auto">Auto Parts Transport</h3>
-          <p data-i18n="svc_auto_desc">Insured, protective-packed transport for engines, body panels, and OEM components with live milestone tracking.</p>
-          <span class="service-card__link">Explore Auto Parts →</span>
-        </a>
       </div>
     </div>
   </section>
@@ -302,152 +245,165 @@
   <section class="clearance-section section" id="clearance">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow" data-i18n="clear_tag">Customs &amp; Last Mile</div>
-        <h2 class="section-title" data-i18n="clear_title">Customs clearance &amp; last-mile delivery across four key gateways</h2>
-        <p class="section-subtitle" data-i18n="clear_subtitle">Dedicated brokerage teams at Iraq’s primary air and land ports eliminate border bottlenecks and hand cargo straight to our last-mile fleet.</p>
+        <div class="eyebrow" data-i18n="clear_tag">Customs Clearance &amp; Last Mile</div>
+        <h2 class="section-title" data-i18n="clear_title">Licensed clearance across four key air &amp; land gateways</h2>
+        <p class="section-subtitle" data-i18n="clear_subtitle">In-house brokerage teams at Iraq’s primary airports and land crossings clear cargo rapidly and transfer directly to our local last-mile fleet.</p>
       </div>
 
       <div class="clearance-bento">
-        <article class="clearance-card reveal">
+        <article class="clearance-card">
           <div class="clearance-card__header">
             <span class="clearance-card__code" data-i18n="gw1_code">Air Gateway · EBL</span>
-            <span class="clearance-card__type" data-i18n="gw1_type">Air Clearance</span>
+            <span class="clearance-card__type" data-i18n="gw1_type">Air Customs</span>
           </div>
           <h3 data-i18n="gw1_title">Erbil International Airport</h3>
-          <p data-i18n="gw1_desc">Express air cargo clearance for commercial freight, electronics, spare parts, and priority parcels arriving in Kurdistan.</p>
+          <p data-i18n="gw1_desc">Priority air cargo customs clearance for commercial freight, electronics, spare parts, and urgent consignments arriving in Kurdistan.</p>
           <ul class="clearance-specs">
-            <li data-i18n="gw1_s1">Pre-arrival AWB filing</li>
-            <li data-i18n="gw1_s2">KRG customs brokerage</li>
-            <li data-i18n="gw1_s3">Duty &amp; tariff assessment</li>
-            <li data-i18n="gw1_s4">Same-day Erbil hub release</li>
+            <li data-i18n="gw1_s1">Pre-arrival AWB &amp; manifest filing</li>
+            <li data-i18n="gw1_s2">KRG licensed customs brokerage</li>
+            <li data-i18n="gw1_s3">Tariff &amp; duty assessment</li>
+            <li data-i18n="gw1_s4">Same-day release to Erbil hub</li>
           </ul>
         </article>
 
-        <article class="clearance-card reveal">
+        <article class="clearance-card">
           <div class="clearance-card__header">
             <span class="clearance-card__code" data-i18n="gw2_code">Air Gateway · BGW</span>
-            <span class="clearance-card__type" data-i18n="gw2_type">Air Clearance</span>
+            <span class="clearance-card__type" data-i18n="gw2_type">Air Customs</span>
           </div>
           <h3 data-i18n="gw2_title">Baghdad International Airport</h3>
-          <p data-i18n="gw2_desc">Full federal customs clearance at BGW with inspection coordination and direct handover to our Baghdad distribution hub.</p>
+          <p data-i18n="gw2_desc">Complete federal customs brokerage at BGW with inspection coordination and direct handover to our Baghdad hub.</p>
           <ul class="clearance-specs">
-            <li data-i18n="gw2_s1">Federal customs clearance</li>
-            <li data-i18n="gw2_s2">HS-code &amp; manifest review</li>
-            <li data-i18n="gw2_s3">Commercial &amp; personal air cargo</li>
-            <li data-i18n="gw2_s4">Direct Baghdad last-mile transfer</li>
+            <li data-i18n="gw2_s1">Federal Iraqi customs clearance</li>
+            <li data-i18n="gw2_s2">HS-code &amp; invoice verification</li>
+            <li data-i18n="gw2_s3">Commercial &amp; personal air freight</li>
+            <li data-i18n="gw2_s4">Direct Baghdad last-mile dispatch</li>
           </ul>
         </article>
 
-        <article class="clearance-card reveal">
+        <article class="clearance-card">
           <div class="clearance-card__header">
-            <span class="clearance-card__code" data-i18n="gw3_code">Land Port · KSA ↔ Iraq</span>
+            <span class="clearance-card__code" data-i18n="gw3_code">Land Port · Saudi Arabia ↔ Iraq</span>
             <span class="clearance-card__type" data-i18n="gw3_type">Cross-Border</span>
           </div>
           <h3 data-i18n="gw3_title">Arar Cross-Border Port</h3>
-          <p data-i18n="gw3_desc">Overland commercial transit connecting Dubai and Saudi Arabia road corridors directly into Baghdad and central Iraq.</p>
+          <p data-i18n="gw3_desc">GCC overland commercial corridor connecting Dubai and Saudi road freight directly into Baghdad and central/southern Iraq.</p>
           <ul class="clearance-specs">
-            <li data-i18n="gw3_s1">GCC–Iraq transit manifests</li>
-            <li data-i18n="gw3_s2">Border inspection handling</li>
-            <li data-i18n="gw3_s3">FTL &amp; LTL road clearance</li>
-            <li data-i18n="gw3_s4">Direct corridor to Baghdad</li>
+            <li data-i18n="gw3_s1">GCC–Iraq transit declarations</li>
+            <li data-i18n="gw3_s2">Border inspection coordination</li>
+            <li data-i18n="gw3_s3">FTL &amp; LTL truck clearance</li>
+            <li data-i18n="gw3_s4">Direct highway feed to Baghdad</li>
           </ul>
         </article>
 
-        <article class="clearance-card reveal">
+        <article class="clearance-card">
           <div class="clearance-card__header">
             <span class="clearance-card__code" data-i18n="gw4_code">Land Port · Turkey ↔ Iraq</span>
             <span class="clearance-card__type" data-i18n="gw4_type">Cross-Border</span>
           </div>
           <h3 data-i18n="gw4_title">Turkey – Zaxo (Ibrahim Khalil) Crossing</h3>
-          <p data-i18n="gw4_desc">Two-way cross-border freight clearance between Turkey and Iraq supporting European and Turkish supplier imports.</p>
+          <p data-i18n="gw4_desc">Two-way cross-border customs brokerage between Turkey and Iraq serving Turkish and European commercial supply chains.</p>
           <ul class="clearance-specs">
-            <li data-i18n="gw4_s1">Import &amp; transit declarations</li>
-            <li data-i18n="gw4_s2">Turkey–Kurdistan truck transfers</li>
-            <li data-i18n="gw4_s3">Commercial &amp; retail cargo</li>
+            <li data-i18n="gw4_s1">Import &amp; transit documentation</li>
+            <li data-i18n="gw4_s2">Turkey–Iraq cross-dock &amp; trucking</li>
+            <li data-i18n="gw4_s3">Retail, industrial &amp; bulk cargo</li>
             <li data-i18n="gw4_s4">Onward Erbil &amp; Baghdad routing</li>
           </ul>
         </article>
       </div>
 
-      <div class="lastmile-panel reveal">
+      <div class="lastmile-panel">
         <div>
-          <div class="eyebrow" data-i18n="lm_tag">Final Delivery</div>
-          <h3 data-i18n="lm_title">Door-to-door last-mile delivery across Erbil, Baghdad &amp; Iraq</h3>
-          <p data-i18n="lm_desc">Once cargo clears customs at any airport or land border, our local fleet completes scheduled door-to-door delivery for businesses, e-commerce shoppers, and auto-parts dealers.</p>
-          <a class="btn btn--primary btn--sm" href="services.html#clearance">View Clearance &amp; Last-Mile Details →</a>
+          <div class="eyebrow" data-i18n="lm_tag">Last-Mile Delivery</div>
+          <h3 data-i18n="lm_title">Door-to-door final delivery across Erbil, Baghdad &amp; Iraq</h3>
+          <p data-i18n="lm_desc">Every shipment cleared through EBL, BGW, Arar, or Zaxo hands off directly to our regional hubs for scheduled last-mile delivery to homes, warehouses, and retail stores.</p>
+          <a class="btn btn--primary btn--sm" href="services.html#clearance">Explore Clearance &amp; Last Mile →</a>
         </div>
         <div class="lastmile-steps">
           <div class="lastmile-step">
-            <strong data-i18n="lm_1_t">Hub-to-Door Dispatch</strong>
-            <span data-i18n="lm_1_d">Same-day and next-day delivery across Erbil and Baghdad.</span>
+            <strong data-i18n="lm_1_t">Same-Day &amp; Next-Day</strong>
+            <span data-i18n="lm_1_d">Rapid hub-to-door dispatch across Erbil and Baghdad metro zones.</span>
           </div>
           <div class="lastmile-step">
-            <strong data-i18n="lm_2_t">Verified Handover</strong>
-            <span data-i18n="lm_2_d">Recipient verification and WhatsApp / app delivery confirmation.</span>
+            <strong data-i18n="lm_2_t">Governorate Coverage</strong>
+            <span data-i18n="lm_2_d">Scheduled onward distribution connecting northern, central, and southern Iraq.</span>
           </div>
           <div class="lastmile-step">
-            <strong data-i18n="lm_3_t">E-Commerce &amp; B2B</strong>
-            <span data-i18n="lm_3_d">Tailored for Shein parcels, retail boxes, and palletized trade stock.</span>
+            <strong data-i18n="lm_3_t">B2B &amp; E-Commerce</strong>
+            <span data-i18n="lm_3_d">Dedicated handling for Shein parcels, auto parts, and palletized commercial stock.</span>
           </div>
           <div class="lastmile-step">
-            <strong data-i18n="lm_4_t">Live Visibility</strong>
-            <span data-i18n="lm_4_d">Real-time milestones from warehouse intake to final doorstep.</span>
+            <strong data-i18n="lm_4_t">Confirmed Handover</strong>
+            <span data-i18n="lm_4_d">Recipient verification with live WhatsApp and mobile app milestone updates.</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════ WHY DARGOL ═══════════════ -->
-  <section class="why-section section">
-    <div class="container why-grid">
-      <div class="why-image">
-        <div class="why-image__frame">
-          <img alt="Dargol Logistics Freight Operations" src="images/transport-logistics-products.jpg" />
-          <div class="why-image__badge">
-            <strong>100%</strong>
-            <span data-i18n="why_badge">Cargo Insured</span>
-          </div>
-        </div>
+  <!-- ═══════════════ CORE FREIGHT CAPABILITIES ═══════════════ -->
+  <section class="services-section section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow" data-i18n="services_tag">Freight Capabilities</div>
+        <h2 class="section-title" data-i18n="services_title">Simplified end-to-end freight services</h2>
+        <p class="section-subtitle" data-i18n="services_subtitle">Single-partner shipping connecting Dubai, Erbil, Baghdad, Arar, and Turkey–Zaxo.</p>
       </div>
-      <div>
-        <div class="eyebrow" data-i18n="why_tag">Why Dargol?</div>
-        <h2 class="section-title" data-i18n="why_title">Built for the UAE–Iraq–Turkey trade corridor</h2>
-        <p class="section-subtitle" data-i18n="why_desc">We combine origin warehousing in Dubai with on-ground customs clearance and last-mile fleets in Erbil and Baghdad.</p>
-        <div class="why-features">
-          <div class="why-feature">
-            <span class="why-feature__num">01</span>
-            <h4 data-i18n="why_f1">Express Delivery</h4>
-            <p data-i18n="why_f1_desc">Air freight arriving in as fast as 24–48 hours Dubai to Erbil and Baghdad.</p>
-          </div>
-          <div class="why-feature">
-            <span class="why-feature__num">02</span>
-            <h4 data-i18n="why_f2">Transparent Rates</h4>
-            <p data-i18n="why_f2_desc">Competitive pricing starting at $1.25/kg for land freight with no hidden fees.</p>
-          </div>
-          <div class="why-feature">
-            <span class="why-feature__num">03</span>
-            <h4 data-i18n="why_f3">24/7 Support</h4>
-            <p data-i18n="why_f3_desc">Dedicated WhatsApp support lines across Dubai, Erbil, and Baghdad round the clock.</p>
-          </div>
-          <div class="why-feature">
-            <span class="why-feature__num">04</span>
-            <h4 data-i18n="why_f4">Licensed Customs Brokers</h4>
-            <p data-i18n="why_f4_desc">Licensed customs brokers at Erbil Airport, Baghdad Airport, Arar, and Zaxo crossings.</p>
-          </div>
-        </div>
-        <a class="btn btn--outline" data-i18n="why_cta" href="about.html">Learn More About Us →</a>
+
+      <div class="services-grid">
+        <a class="service-card" href="services.html#air">
+          <div class="service-card__num">01 · AIR</div>
+          <h3 data-i18n="svc_air">Air Freight</h3>
+          <p data-i18n="svc_air_desc">24–48 hour express air cargo from Dubai (DXB) into Erbil (EBL) and Baghdad (BGW) with priority airport clearance.</p>
+          <span class="service-card__link">Details →</span>
+        </a>
+
+        <a class="service-card service-card--featured" href="services.html#land">
+          <div class="service-card__badge" data-i18n="svc_featured">From $1.25/kg</div>
+          <div class="service-card__num">02 · LAND</div>
+          <h3 data-i18n="svc_land">Land Freight</h3>
+          <p data-i18n="svc_land_desc">Direct overland road freight starting at $1.25/kg across the UAE, Arar, Baghdad, Erbil, and Zaxo corridors.</p>
+          <span class="service-card__link">Details →</span>
+        </a>
+
+        <a class="service-card" href="services.html#sea">
+          <div class="service-card__num">03 · SEA</div>
+          <h3 data-i18n="svc_sea">Sea Freight</h3>
+          <p data-i18n="svc_sea_desc">20ft/40ft FCL containers and LCL groupage out of Jebel Ali Port with Iraqi port clearance and inland trucking.</p>
+          <span class="service-card__link">Details →</span>
+        </a>
+
+        <a class="service-card" href="services.html#clearance">
+          <div class="service-card__num">04 · CUSTOMS</div>
+          <h3 data-i18n="svc_customs">Customs &amp; Border Clearance</h3>
+          <p data-i18n="svc_customs_desc">Dedicated brokerage at Erbil Airport, Baghdad Airport, Arar cross-border, and Turkey–Zaxo (Ibrahim Khalil).</p>
+          <span class="service-card__link">Details →</span>
+        </a>
+
+        <a class="service-card" href="services.html#shein">
+          <div class="service-card__num">05 · E-COMMERCE</div>
+          <h3 data-i18n="svc_shein">Shein &amp; E-Commerce</h3>
+          <p data-i18n="svc_shein_desc">Dubai warehouse consolidation with customs handling and door-to-door last-mile delivery across Erbil and Baghdad.</p>
+          <span class="service-card__link">Details →</span>
+        </a>
+
+        <a class="service-card" href="services.html#autoparts">
+          <div class="service-card__num">06 · AUTOMOTIVE</div>
+          <h3 data-i18n="svc_auto">Auto Parts Logistics</h3>
+          <p data-i18n="svc_auto_desc">Insured, crated transport for OEM components, engines, and body panels with end-to-end milestone tracking.</p>
+          <span class="service-card__link">Details →</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════ APP BAR ═══════════════ -->
+  <!-- ═══════════════ APP TRACKING BAR ═══════════════ -->
   <section class="track-bar">
     <div class="container">
       <div class="track-bar__inner">
         <div class="track-bar__field">
           <label data-i18n="track_app_title">Track Your Shipments Live</label>
-          <span data-i18n="track_app_desc">Download the Dargol app — register, track &amp; manage your freight in real time</span>
+          <span data-i18n="track_app_desc">Live tracking from Dubai warehouse intake through EBL, BGW, Arar, or Zaxo clearance to your door.</span>
         </div>
         <div class="track-bar__buttons">
           <a class="btn btn--primary btn--sm" href="https://apps.apple.com/iq/app/dargol-logistics/id6765804673" rel="noopener" target="_blank">App Store ↗</a>
@@ -457,67 +413,52 @@
     </div>
   </section>
 
-  <!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+  <!-- ═══════════════ CLIENT TRUST ═══════════════ -->
   <section class="testimonials-section section">
     <div class="container">
       <div class="section-header">
-        <div class="eyebrow" data-i18n="test_tag">Client Reviews</div>
-        <h2 class="section-title" data-i18n="test_title">Trusted by importers and shoppers</h2>
+        <div class="eyebrow" data-i18n="test_tag">Client Trust</div>
+        <h2 class="section-title" data-i18n="test_title">Trusted by commercial importers and daily shoppers</h2>
       </div>
-      <div class="testimonials-track" id="testimonialsTrack">
+      <div class="testimonials-track">
         <div class="testimonial-card">
-          <div class="testimonial-card__tag">E-Commerce</div>
-          <p class="testimonial-card__text" data-i18n="test1">"Dargol Logistics handled my Shein shipment from Dubai to Erbil flawlessly. Arrived in 3 days with full tracking. Highly recommended!"</p>
+          <div class="testimonial-card__tag">E-Commerce · Erbil</div>
+          <p class="testimonial-card__text" data-i18n="test1">"Dargol handled my Shein consolidation from Dubai to Erbil smoothly. Arrived in 3 days with clear WhatsApp updates."</p>
           <div class="testimonial-card__author">
             <div class="testimonial-card__avatar">SR</div>
             <div><strong>Sara R.</strong><span>Erbil, Iraq</span></div>
           </div>
         </div>
         <div class="testimonial-card">
-          <div class="testimonial-card__tag">Auto Parts</div>
-          <p class="testimonial-card__text" data-i18n="test2">"We use Dargol for all our auto parts imports. Their packaging is exceptional and we've never had a damaged part. Best logistics service in the region."</p>
+          <div class="testimonial-card__tag">Auto Parts · Iraq</div>
+          <p class="testimonial-card__text" data-i18n="test2">"We rely on Dargol for auto parts imports into Iraq. Protective packaging and smooth customs clearance every single shipment."</p>
           <div class="testimonial-card__author">
             <div class="testimonial-card__avatar">KA</div>
             <div><strong>Karwan A.</strong><span>Auto Dealer, Erbil</span></div>
           </div>
         </div>
         <div class="testimonial-card">
-          <div class="testimonial-card__tag">Land Freight</div>
-          <p class="testimonial-card__text" data-i18n="test3">"The $1.25/kg land freight rate is unbeatable in the market. Dargol consistently delivers on time and their WhatsApp support is instant."</p>
+          <div class="testimonial-card__tag">Overland · Baghdad</div>
+          <p class="testimonial-card__text" data-i18n="test3">"Transparent $1.25/kg overland rates with dependable transit through Arar into Baghdad and Erbil. Instant support whenever we call."</p>
           <div class="testimonial-card__author">
             <div class="testimonial-card__avatar">MH</div>
-            <div><strong>Mohammed H.</strong><span>Trader, Dubai</span></div>
+            <div><strong>Mohammed H.</strong><span>Commercial Trader, Dubai</span></div>
           </div>
         </div>
-        <div class="testimonial-card">
-          <div class="testimonial-card__tag">Containers</div>
-          <p class="testimonial-card__text" data-i18n="test4">"Sea freight container shipment arranged within 48 hours. Professional team, perfect documentation. Will use Dargol for all future shipments."</p>
-          <div class="testimonial-card__author">
-            <div class="testimonial-card__avatar">LB</div>
-            <div><strong>Lana B.</strong><span>Import/Export, Iraq</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonials-nav">
-        <button aria-label="Previous" class="test-nav-btn" onclick="prevTestimonial()">←</button>
-        <div class="test-dots" id="testDots"></div>
-        <button aria-label="Next" class="test-nav-btn" onclick="nextTestimonial()">→</button>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════════ LIGHT CTA BANNER ═══════════════ -->
+  <!-- ═══════════════ LIGHT CTA ═══════════════ -->
   <section class="cta-banner">
     <div class="container">
       <div class="cta-banner__card">
         <div class="cta-banner__content">
-          <h2 data-i18n="cta_title">Ready to Ship with Dargol?</h2>
-          <p data-i18n="cta_subtitle">Contact our teams in Dubai, Erbil, or Baghdad for a free freight or customs clearance quote.</p>
+          <h2 data-i18n="cta_title">Ready to ship across UAE, Iraq &amp; Turkey?</h2>
+          <p data-i18n="cta_subtitle">Speak with our operations teams in Dubai, Erbil, or Baghdad for a transparent freight or customs quote.</p>
           <div class="cta-banner__actions">
-            <a class="btn btn--primary btn--lg" data-i18n="cta_btn1" href="contact.html">Get Free Quote →</a>
-            <a class="btn btn--outline btn--lg" href="https://wa.me/971504157900" target="_blank" rel="noopener">
-              <span data-i18n="cta_btn2">WhatsApp Us</span> ↗
-            </a>
+            <a class="btn btn--primary btn--lg" data-i18n="cta_btn1" href="contact.html">Request a Quote →</a>
+            <a class="btn btn--outline btn--lg" href="https://wa.me/971504157900" target="_blank" rel="noopener"><span data-i18n="cta_btn2">WhatsApp Operations</span> ↗</a>
           </div>
         </div>
       </div>
@@ -536,19 +477,17 @@
           <a href="https://www.facebook.com/share/1GXfdihBxV/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
         </div>
       </div>
-
       <div class="footer__links">
         <h4 data-i18n="footer_quick">Quick Links</h4>
         <ul>
           <li><a data-i18n="nav_home" href="index.html">Home</a></li>
-          <li><a data-i18n="nav_about" href="about.html">About Us</a></li>
+          <li><a data-i18n="nav_about" href="about.html">About</a></li>
           <li><a data-i18n="nav_services" href="services.html">Services</a></li>
           <li><a data-i18n="nav_download" href="download.html">Download App</a></li>
           <li><a data-i18n="nav_blog" href="blog.html">Blog</a></li>
           <li><a data-i18n="nav_contact" href="contact.html">Contact</a></li>
         </ul>
       </div>
-
       <div class="footer__services">
         <h4 data-i18n="footer_services">Services</h4>
         <ul>
@@ -559,26 +498,15 @@
           <li><a href="services.html#lastmile">Last-Mile Delivery</a></li>
         </ul>
       </div>
-
       <div class="footer__contact">
         <h4 data-i18n="footer_contact">Our Locations</h4>
-        <a class="footer__contact-item footer__contact-item--link" href="https://maps.app.goo.gl/whkS1Bkoqwfq3Xjy7" target="_blank" rel="noopener noreferrer">
-          <span data-i18n="footer_addr1">Dubai, UAE</span>
-          <span class="footer__map-tag">Maps ↗</span>
-        </a>
-        <a class="footer__contact-item footer__contact-item--link" href="https://maps.app.goo.gl/tRUMcHjYDeW3NMdX7" target="_blank" rel="noopener noreferrer">
-          <span data-i18n="footer_addr2">Erbil, Iraq</span>
-          <span class="footer__map-tag">Maps ↗</span>
-        </a>
-        <a class="footer__contact-item footer__contact-item--link" href="https://maps.app.goo.gl/duDwcBXe2q1AGfbj8" target="_blank" rel="noopener noreferrer">
-          <span data-i18n="footer_addr3">Baghdad, Iraq</span>
-          <span class="footer__map-tag">Maps ↗</span>
-        </a>
+        <a class="footer__contact-item footer__contact-item--link" href="https://maps.app.goo.gl/whkS1Bkoqwfq3Xjy7" target="_blank" rel="noopener noreferrer"><span data-i18n="footer_addr1">Dubai, UAE</span><span class="footer__map-tag">Google Maps ↗</span></a>
+        <a class="footer__contact-item footer__contact-item--link" href="https://maps.app.goo.gl/tRUMcHjYDeW3NMdX7" target="_blank" rel="noopener noreferrer"><span data-i18n="footer_addr2">Erbil, Iraq</span><span class="footer__map-tag">Google Maps ↗</span></a>
+        <a class="footer__contact-item footer__contact-item--link" href="https://maps.app.goo.gl/duDwcBXe2q1AGfbj8" target="_blank" rel="noopener noreferrer"><span data-i18n="footer_addr3">Baghdad, Iraq</span><span class="footer__map-tag">Google Maps ↗</span></a>
         <a class="footer__contact-item footer__contact-item--link" href="tel:+971504157900"><span>+971 50 415 7900</span></a>
         <a class="footer__contact-item footer__contact-item--link" href="tel:+9647513077900"><span>+964 751 307 7900</span></a>
       </div>
     </div>
-
     <div class="footer__bottom">
       <div class="container">
         <p>© 2026 Dargol Logistics. <span data-i18n="footer_rights">All rights reserved.</span></p>
